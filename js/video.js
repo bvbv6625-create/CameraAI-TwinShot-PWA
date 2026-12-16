@@ -69,7 +69,7 @@
     backStream = await navigator.mediaDevices.getUserMedia({
       audio: false,
       video: {
-        deviceId: { exact: "b7d009e00b92b1155e8eedd6724d3228d0ee8238e4dfb9944e9eb2058239d754" },
+        facingMode: { ideal: "environment" },
         width: { ideal: width },
         height: { ideal: height },
         frameRate: { ideal: 20, max: 20 }
@@ -84,7 +84,7 @@
     frontStream = await navigator.mediaDevices.getUserMedia({
       audio: false,
       video: {
-        deviceId: { exact: "1c45aff2dfa2dbf4a3492f6f54ce4af58358f29f0af3ea710ed3f6afed239fc6" },
+        facingMode: { ideal: "user" },
         width: { ideal: width },
         height: { ideal: height },
         frameRate: { ideal: 20, max: 20 }
