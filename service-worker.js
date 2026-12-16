@@ -1,4 +1,4 @@
-const CACHE_NAME = "twin-shot-pwa-v11";
+const CACHE_NAME = "twin-shot-pwa-v12";
 
 const APP_FILES = [
   "./",
@@ -7,8 +7,9 @@ const APP_FILES = [
   "./css/style.css",
   "./js/camera.js",
   "./js/app.js",
-  "./js/video.js"
-];
+  "./js/video.js",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",];
 
 self.addEventListener("install", event => {
   event.waitUntil(

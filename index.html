@@ -8,6 +8,18 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./css/style.css">
   <title>CameraAI | Twin Shot</title>
+
+<style id="cameraai-pwa-install-style">
+#cameraai-pwa-install {
+ position:fixed; z-index:99999; bottom:18px; left:50%;
+ transform:translateX(-50%);
+ padding:14px 25px; border:0; border-radius:30px;
+ background:#087cff; color:white; font-size:17px;
+ font-weight:bold; box-shadow:0 4px 18px #0008;
+ cursor:pointer; white-space:nowrap;
+}
+</style>
+
 </head>
 <body>
   <main class="app-shell">
@@ -223,5 +235,41 @@ document.getElementById("scanCamerasBtn").addEventListener("click", async () => 
   }
 });
 </script>
-\n</body>
+\n
+<button id="cameraai-pwa-install" type="button">
+  تثبيت التطبيق
+</button>
+<script id="cameraai-pwa-install-script">
+(() => {
+ let installPrompt = null;
+ const button = document.getElementById("cameraai-pwa-install");
+
+ if (window.matchMedia("(display-mode: standalone)").matches ||
+     window.navigator.standalone === true) {
+   button.hidden = true;
+ }
+
+ window.addEventListener("beforeinstallprompt", event => {
+   event.preventDefault();
+   installPrompt = event;
+   button.hidden = false;
+ });
+
+ button.addEventListener("click", async () => {
+   if (installPrompt) {
+     installPrompt.prompt();
+     await installPrompt.userChoice;
+     installPrompt = null;
+   } else {
+     alert("لتثبيت التطبيق، افتح قائمة Chrome ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إذا لم يظهر الخيار، تحقق من استيفاء شروط PWA.");
+   }
+ });
+
+ window.addEventListener("appinstalled", () => {
+   button.hidden = true;
+ });
+})();
+</script>
+
+</body>
 </html>
