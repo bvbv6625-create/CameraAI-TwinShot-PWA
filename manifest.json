@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "CameraAI Twin Shot",
+  "short_name": "Twin Shot",
+  "description": "استوديو التصوير المزدوج",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f17",
+  "theme_color": "#10141d",
+  "icons": []
+}
